@@ -1,0 +1,85 @@
+<?xml version="1.0" ?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="castor_wheel">
+
+  <xacro:macro name="castor_wheel" params="xyz_pos">
+
+  <xacro:property name="parent_link" value="base_link"/>
+  <xacro:property name="child_link"  value="castor_wheel"/>
+  <xacro:property name="mesh_path_castor_wheel" value="file://$(find my_robot)/mesh/castor_wheel.obj"/>
+  <xacro:property name="sphere_radius" value="0.075"/>
+
+  <!-- <link name="castor_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="0.001" ixy="0.0" ixz="0.0" iyy="0.001" iyz="0.0" izz="0.001"/>
+    </inertial>
+
+    <visual>
+      <origin xyz="${xyz_pos}" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.0999" length="0.0425"/>
+      </geometry>
+      <material name="gray">
+        <color rgba="0.5 0.5 0.5 1.0"/>
+      </material>
+    </visual>
+
+    <collision>
+      <origin xyz="${xyz_pos}" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.0999" length="0.0425"/>
+      </geometry>
+    </collision>
+  </link> -->
+
+  <link name="castor_wheel">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+       <mass value="30.0"/>
+       <inertia ixx="0.01" ixy="0.01" ixz="0.01" iyy="0.01" iyz="0" izz="0.01"/>
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="${mesh_path_castor_wheel}"/>
+      </geometry>
+      <material name="white">
+       <color rgba="1 1 1 1"/>
+     </material>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="${mesh_path_castor_wheel}"/>
+      </geometry>
+    </collision>
+  </link>
+
+
+  <gazebo reference="castor_wheel">
+    <collision>
+      <surface>
+        <friction>
+          <ode>
+            <mu>0.05</mu>
+            <mu2>0.01</mu2>
+          </ode>
+        </friction>
+        <bounce/>
+        <contact>
+          <ode/>
+        </contact>
+      </surface>
+    </collision>
+  </gazebo>
+
+  <joint name="castor_wheel_joint" type="fixed">
+    <parent link="${parent_link}"/>
+    <child link="${child_link}"/>
+    <origin xyz="${xyz_pos}" rpy="0 0 0 "/>
+  </joint>
+
+  </xacro:macro>
+</robot>
+        

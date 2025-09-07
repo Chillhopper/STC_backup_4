@@ -1,0 +1,62 @@
+<?xml version="1.0" ?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="drive_wheel.urdf">
+
+  <xacro:macro name="drive_wheel" params="wheel_name joint_name parent_link xyz_pos wheel_flipping">
+  <xacro:property name="mesh_path_drive_wheel" value="file://$(find my_robot)/mesh/drive_wheel.obj"/>
+
+  <link name="${wheel_name}">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+       <mass value="0.5"/>
+       <inertia ixx="0.01" iyy="0.01" izz="0.01" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin rpy="0 0 ${wheel_flipping}" xyz="0 0 0"/>
+      <geometry>
+        <!-- <mesh filename="package://my_robot/description/drive_wheel.obj" scale="1.0 1.0 1.0"/> -->
+        <!-- <mesh filename="file://$(find my_robot)/description/drive_wheel.obj"/> -->
+        <mesh filename="${mesh_path_drive_wheel}"/>
+      </geometry>
+      <material name="white">
+       <color rgba="1 1 1 1"/>
+     </material>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <!-- <mesh filename="package://my_robot/description/drive_wheel.obj" scale="1.0 1.0 1.0"/> -->
+        <!-- <mesh filename="file://$(find my_robot)/description/drive_wheel.obj"/> -->
+        <mesh filename="${mesh_path_drive_wheel}"/>
+      </geometry>
+    </collision>
+  </link>
+
+    <gazebo reference="${joint_name}">
+    <!-- <material>Gazebo/White</material> -->
+    <collision>
+      <surface>
+        <friction>
+          <ode>
+            <mu>0.01</mu>
+            <mu2>0.01</mu2>
+          </ode>
+        </friction>
+        <bounce/>
+        <contact>
+          <ode/>
+        </contact>
+      </surface>
+    </collision>
+  </gazebo>
+
+    <joint name="${joint_name}" type="continuous">
+      <parent link="${parent_link}"/>
+      <child link="${wheel_name}"/>
+      <origin xyz="${xyz_pos}" rpy="0 0 0"/>
+      <axis xyz="0 1 0"/>
+    </joint>
+
+
+  </xacro:macro>
+</robot>
+        
